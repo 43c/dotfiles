@@ -1,4 +1,8 @@
 #!/usr/bin/env zsh
+
+# get dir script runs in
+readonly SCRIPT_DIR="${0:a:h}"
+
 ZF="${HOME}/.zshrc"
 
 if [[ ${PWD} == ${HOME} ]]; then
@@ -19,9 +23,12 @@ if [[ -f ${ZF} && ! -L ${ZF} ]]; then
   echo "backing up old ${ZF} ..."
   mv ${ZF} ${ZF}.bak
 elif [[ -L ${ZF} ]]; then
-  echo "ERROR: ${ZF} is already linked to $(realpath ${ZF})"
-  exit 1
+  echo "WARNING: ${ZF} is currently linked to $(realpath ${ZF}), will be overwritten."
 fi
 
 echo "linking ${ZPATH} to ${ZF}"
-ln -s ${ZPATH} ${ZF} 
+ln -sf ${ZPATH} ${ZF} 
+
+# temp force link
+ln -sf ${SCRIPT_DIR}/.aliases ~/.aliases
+ln -sf ${SCRIPT_DIR}/.fzfrc ~/.fzfrc

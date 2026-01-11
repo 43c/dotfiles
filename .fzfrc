@@ -1,0 +1,12 @@
+#!/bin/sh
+if command -v fd &> /dev/null; then
+    # fzf default behavior
+    export FZF_DEFAULT_COMMAND='fd -L -I -t f -t d'
+
+    # fzf alt+c behavior
+    export FZF_ALT_C_COMMAND='fd -L -I -t d .'
+    export FZF_ALT_C_OPTS="
+      --walker-skip .git,node_modules,target,tmp
+      --preview 'tree -C {}'
+      --bind 'ctrl-d:preview-page-down,ctrl-u:preview-page-up'"
+fi
