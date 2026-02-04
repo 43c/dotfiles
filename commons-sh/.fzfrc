@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 if command -v fd &> /dev/null; then
     # fzf default behavior
     export FZF_DEFAULT_COMMAND='fd -L -I -t f -t d'

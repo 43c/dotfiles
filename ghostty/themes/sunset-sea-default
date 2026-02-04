@@ -1,0 +1,27 @@
+# grey white main theming
+background = #1e1e1e
+foreground = #dcdcdc
+
+cursor-color = #e0e0e0
+cursor-text = #1e1e1e
+
+selection-background = #454545
+selection-foreground = #dcdcdc
+
+# main scheme
+palette = 0=#3a3a3a
+palette = 1=#f76c6c
+palette = 2=#a4c34c
+palette = 3=#fcd96b
+palette = 4=#3c7eab
+palette = 5=#f9a66a
+palette = 6=#4ca3b2
+palette = 7=#cdcdcd
+palette = 8=#555555
+palette = 9=#f76c6c
+palette = 10=#a4c34c
+palette = 11=#fcd96b
+palette = 12=#3c7eab
+palette = 13=#f9a66a
+palette = 14=#4ca3b2
+palette = 15=#eeeeee

@@ -1,4 +1,0 @@
-# ls
-alias ls='eza'
-alias l='eza -l'
-alias la='eza -la'

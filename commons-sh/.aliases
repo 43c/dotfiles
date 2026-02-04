@@ -1,0 +1,8 @@
+# ls
+alias ls='eza'
+alias ll='eza -alF'
+alias la='eza -A'
+alias l='eza -F'
+
+# editor
+alias v='nvim'

@@ -1,0 +1,25 @@
+# A minimal left prompt
+format = """
+$os\
+$username@$hostname\
+$directory\
+$character
+"""
+
+# move the rest of the prompt to the right
+right_format = """$all"""
+
+[character]
+success_symbol = '[\$](bold green) '
+error_symbol = '[\$](bold red) '
+
+[hostname]
+format = """[$hostname](bold magenta) """
+
+[username]
+format = '[$user]($style)'
+
+[git_commit]
+commit_hash_length = 6
+style = '($bold red)'
+format = '[[\[]($bold white)[$hash]($bold red)[\]]($bold white)]($style)'
