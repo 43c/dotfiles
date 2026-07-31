@@ -1,7 +1,31 @@
 #!/usr/bin/env sh
 if command -v fd &> /dev/null; then
     # fzf default behavior
+    export _FZF_EXCLUDES="--exclude .git --exclude node_modules --exclude __pycache__ --exclude .cache --exclude .venv --exclude .tox --exclude .mypy_cache --exclude target --exclude dist --exclude .DS_Store --exclude .Trash"
     export FZF_DEFAULT_COMMAND='fd -L -I -t f -t d'
+    export FZF_CTRL_T_COMMAND='fd -L -I -t f -t d --search-path .'
+    export FZF_CTRL_T_OPTS="
+      --prompt 'cwd|all> '
+      --header 'C-p:cwd │ C-h:home │ C-r:root │ C-i:toggle ignores'
+      --bind 'ctrl-p:transform:[[ \$FZF_PROMPT == *all* ]] &&
+        echo \"change-prompt(cwd|all> )+reload(fd -L -I -t f -t d --search-path . 2>/dev/null)\" ||
+        echo \"change-prompt(cwd|smart> )+reload(fd -L -t f -t d --search-path . \$_FZF_EXCLUDES 2>/dev/null)\"'
+      --bind 'ctrl-h:transform:[[ \$FZF_PROMPT == *all* ]] &&
+        echo \"change-prompt(~|all> )+reload(fd -L -I -t f -t d --search-path \$HOME 2>/dev/null)\" ||
+        echo \"change-prompt(~|smart> )+reload(fd -L -t f -t d --search-path \$HOME \$_FZF_EXCLUDES 2>/dev/null)\"'
+      --bind 'ctrl-r:transform:[[ \$FZF_PROMPT == *all* ]] &&
+        echo \"change-prompt(/|all> )+reload(fd -L -I -t f -t d --search-path / 2>/dev/null)\" ||
+        echo \"change-prompt(/|smart> )+reload(fd -L -t f -t d --search-path / \$_FZF_EXCLUDES 2>/dev/null)\"'
+      --bind 'ctrl-i:transform:
+        p=.; [[ \$FZF_PROMPT == \"~\"* ]] && p=\$HOME; [[ \$FZF_PROMPT == \"/\"* ]] && p=/;
+        if [[ \$FZF_PROMPT == *all* ]]; then
+          lbl=\${FZF_PROMPT/all/smart};
+          echo \"change-prompt(\$lbl)+reload(fd -L -t f -t d --search-path \$p \$_FZF_EXCLUDES 2>/dev/null)\";
+        else
+          lbl=\${FZF_PROMPT/smart/all};
+          echo \"change-prompt(\$lbl)+reload(fd -L -I -t f -t d --search-path \$p 2>/dev/null)\";
+        fi'
+    "
 
     # fzf alt+c behavior
     export FZF_ALT_C_COMMAND='fd -L -I -t d .'

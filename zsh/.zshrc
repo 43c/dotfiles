@@ -1,6 +1,15 @@
 #!/usr/bin/env zsh
+# enable some features
 autoload -Uz compinit
 compinit
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '\C-x\C-e' edit-command-line
+
+setopt EXTENDED_GLOB
+setopt HIST_VERIFY
+
 
 # export editor stuff
 export EDITOR="nvim"
@@ -10,7 +19,7 @@ HISTSIZE=5000000
 SAVEHIST=$HISTSIZE
 
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-eval "$(ssh-agent -s)"
+eval "$(ssh-agent -s)" > /dev/null
 
 # HISTORY
 setopt EXTENDED_HISTORY          # Write the history file in the ':start:elapsed;command' format.
@@ -25,6 +34,7 @@ setopt SHARE_HISTORY             # Share history between all sessions.
 
 # initialize vim for zsh here so we override bindings with fzf specific
 source ~/dev/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+set -o vi
 
 # fzf
 source <(fzf --zsh)
@@ -38,7 +48,7 @@ fi
 eval "$(starship init zsh)"
 
 # zoxide
-eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh --cmd cd)"
 
 # zsh specific alias
 alias zrc="${EDITOR} ${ZDOTDIR}/.zshrc && source ${ZDOTDIR}/.zshrc"
@@ -55,6 +65,27 @@ source ${XDG_CONFIG_HOME}/commons-sh/.fzfrc
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+export GOBIN="$HOME/go/bin"
+export PATH="$GOBIN:$PATH"
 
 # go
 export PATH=$PATH:/usr/local/go/bin
+
+. "$HOME/.local/bin/env"
+
+# userenv
+if [ -f ~/.config/43c/.envrc ]; then
+  source ~/.config/43c/.envrc
+fi
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+# disco
+# export DISCO_SEND="/home/dev/tmp/disco/shell/disco-send.py"
+# export DISCO_HOME="/home/dev/.disco"
+# source "/home/dev/tmp/disco/shell/disco.zsh"
+
+# claude code stuff
+export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1

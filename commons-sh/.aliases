@@ -4,5 +4,8 @@ alias ll='eza -alF'
 alias la='eza -A'
 alias l='eza -F'
 
+# git
+alias gla='git log --all --oneline --graph'
+
 # editor
 alias v='nvim'
