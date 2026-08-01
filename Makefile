@@ -27,11 +27,27 @@ $(info )
 $(info MODE set to $(MODE))
 $(info )
 
-.phony: init
+DOTFILES := $(CURDIR)
+XDG := $(HOME)/.config
+BAK := $(DOTFILES)/bak/$(shell date +%Y%m%d-%H%M%S)
 
-init: $(MODE)
+define link_to
+if [ -L "$(2)" ]; then rm "$(2)"; elif [ -e "$(2)" ]; then mkdir -p $(BAK) && mv "$(2)" $(BAK)/; fi; ln -s $(1) $(2)
+endef
+
+.phony: init link
+
+init: $(MODE) link
 	@sudo -v
 	@echo "after os specific stuff done"
+
+link:
+	@mkdir -p $(XDG)
+	@$(call link_to,$(DOTFILES)/.zshenv,$(HOME)/.zshenv)
+	@$(call link_to,$(DOTFILES)/zsh,$(XDG)/zsh)
+	@$(call link_to,$(DOTFILES)/tmux,$(XDG)/tmux)
+	@$(call link_to,$(DOTFILES)/commons-sh,$(XDG)/commons-sh)
+	@$(call link_to,$(DOTFILES)/starship/starship.toml,$(XDG)/starship.toml)
 
 macos: brew
 	@echo "TARGET macos"
